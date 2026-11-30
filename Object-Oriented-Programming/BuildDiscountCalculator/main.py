@@ -50,18 +50,24 @@ class DiscountEngine:
 
     def calculate_best_price(self, product: Product, user_tier: str) -> float:
         prices = [product.price]
+
         for strategy in self.strategies:
             if strategy.is_applicable(product, user_tier):
                 discounted = strategy.apply_discount(product)
                 prices.append(discounted)
         return min(prices)
-        
 
 product = Product('Wireless Mouse', 50.0)
-print(product)
+class DiscountEngine:
+    def __init__(self, strategies: list[DiscountStrategy]) -> None:
+        self.strategies = strategies
 
-discount = PercentageDiscount(10)
-print(discount.apply_discount(product))
+    def calculate_best_price(self, product: Product, user_tier: str) -> float:
+        prices = [product.price]
+        for strategy in self.strategies:
+            if strategy.is_applicable(product, user_tier):
+                discounted = strategy.apply_discount(product)
+                prices.append(discounted)
+        return min(prices)
 
-fixed_discount = FixedAmountDiscount(5)
-print(fixed_discount.apply_discount(product))
+product = Product('Wireless Mouse', 50.0)
