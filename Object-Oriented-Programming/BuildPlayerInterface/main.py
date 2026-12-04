@@ -17,3 +17,13 @@ class Player(abc.ABC):
     @abc.abstractmethod
     def level_up(self):
         pass
+
+class Pawn(Player):
+    def __init__(self):
+        super().__init__()
+        self.moves = [
+            (0, 1),   
+            (0, -1),  
+            (-1, 0),  
+            (1, 0),   
+        ]
