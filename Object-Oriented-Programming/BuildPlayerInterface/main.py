@@ -27,3 +27,12 @@ class Pawn(Player):
             (-1, 0),  
             (1, 0),   
         ]
+
+    def level_up(self):
+        diagonal_moves = [
+            (-1, 1),   
+            (1, 1),    
+            (-1, -1),  
+            (1, -1),   
+        ]
+        self.moves.extend(diagonal_moves)
