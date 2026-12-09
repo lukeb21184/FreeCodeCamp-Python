@@ -48,3 +48,6 @@ class Square(Rectangle):
 
     def set_height(self, side):
         self.set_side(side)
+
+    def __str__(self):
+        return f"Square(side={self.width})"
