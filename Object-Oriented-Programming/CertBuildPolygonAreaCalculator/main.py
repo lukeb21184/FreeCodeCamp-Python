@@ -11,3 +11,9 @@ class Rectangle:
 
     def set_height(self, height):
         self.height = height
+
+    def get_area(self):
+        return self.width * self.height
+
+    def get_perimeter(self):
+        return 2 * (self.width + self.height)
