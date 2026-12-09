@@ -17,3 +17,12 @@ class Rectangle:
 
     def get_perimeter(self):
         return 2 * (self.width + self.height)
+
+    def get_diagonal(self):
+        return math.sqrt(self.width ** 2 + self.height ** 2)
+
+    def get_picture(self):
+        if self.width > 50 or self.height > 50:
+            return "Too big for picture."
+        line = "*" * self.width + "\n"
+        return line * self.height
