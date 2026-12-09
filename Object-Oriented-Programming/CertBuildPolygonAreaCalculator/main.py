@@ -42,3 +42,9 @@ class Square(Rectangle):
     def set_side(self, side):
         self.width = side
         self.height = side
+        
+    def set_width(self, side):
+        self.set_side(side)
+
+    def set_height(self, side):
+        self.set_side(side)
