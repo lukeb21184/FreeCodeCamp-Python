@@ -26,3 +26,11 @@ class Rectangle:
             return "Too big for picture."
         line = "*" * self.width + "\n"
         return line * self.height
+
+    def get_amount_inside(self, shape):
+        fits_width = self.width // shape.width
+        fits_height = self.height // shape.height
+        return fits_width * fits_height
+
+    def __str__(self):
+        return f"Rectangle(width={self.width}, height={self.height})"
