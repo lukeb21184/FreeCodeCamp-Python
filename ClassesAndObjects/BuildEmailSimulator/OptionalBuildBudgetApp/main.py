@@ -37,3 +37,14 @@ class Category:
     def __str__(self):
         title = self.name[:30].center(30, "*")
         lines = [title]
+
+    for entry in self.ledger:
+            desc = entry["description"][:23].ljust(23)
+            amount_str = f"{entry['amount']:.2f}"
+            if len(amount_str) > 7:
+                amount_str = amount_str[:7]
+            lines.append(f"{desc}{amount_str.rjust(7)}")
+
+        total = f"Total: {self.get_balance():.2f}".ljust(30)
+        lines.append(total)
+        return "\n".join(lines)
