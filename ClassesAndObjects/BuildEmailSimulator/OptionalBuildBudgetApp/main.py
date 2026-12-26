@@ -48,3 +48,25 @@ class Category:
         total = f"Total: {self.get_balance():.2f}".ljust(30)
         lines.append(total)
         return "\n".join(lines)
+
+    def create_spend_summary(categories):
+    if not categories:
+        return {}
+
+    spending = {}
+    total_spent = 0.0
+
+    for category in categories:
+        cat_spent = sum(
+            -entry["amount"] for entry in category.ledger if entry["amount"] < 0
+        )
+        spending[category.name] = cat_spent
+        total_spent += cat_spent
+
+    if total_spent == 0:
+        return {category.name: 0.0 for category in categories}
+
+    return {
+        category.name: round((spending[category.name] / total_spent) * 100, 2)
+        for category in categories
+    }
